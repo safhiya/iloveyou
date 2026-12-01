@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pertanyaan Penting Buat Kamu</title>
+  <title>Game Tangkap Lope</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #140d12;
-      --card: #1f141c;
-      --border: #382232;
-      --text: #fff5fa;
-      --muted: #c7a9bc;
-      --pink: #ff4d8d;
-      --pink-hover: #ff6ba1;
+      --bg: #130f18;
+      --card: #1e1726;
+      --border: #352842;
+      --text: #faf5ff;
+      --muted: #b8a8c9;
+      --accent: #ff5c8a;
+      --accent-hover: #ff759c;
       --gold: #ffd166;
     }
 
@@ -27,273 +27,215 @@
 
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: radial-gradient(circle at top, #2c1526, var(--bg) 75%);
+      background: radial-gradient(circle at top, #281c36, var(--bg) 75%);
       color: var(--text);
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 1.5rem;
-      overflow: hidden;
+      padding: 1.2rem;
     }
 
-    .card {
-      position: relative;
+    .container {
       width: 100%;
-      max-width: 460px;
+      max-width: 480px;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 2.3rem 1.8rem;
+      border-radius: 24px;
+      padding: 1.5rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
       text-align: center;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
-      z-index: 10;
-    }
-
-    .emoji-bounce {
-      font-size: 3.4rem;
-      display: inline-block;
-      margin-bottom: 0.8rem;
-      animation: bounce 1.8s infinite ease-in-out;
-    }
-
-    @keyframes bounce {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-10px) scale(1.08); }
-    }
-
-    .badge {
-      display: inline-block;
-      background: rgba(255, 77, 141, 0.14);
-      color: var(--pink);
-      border: 1px solid rgba(255, 77, 141, 0.35);
-      padding: 0.3rem 0.9rem;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      margin-bottom: 1rem;
     }
 
     h1 {
-      font-size: 1.85rem;
-      line-height: 1.25;
-      margin-bottom: 0.7rem;
-    }
-
-    h1 span {
-      color: var(--pink);
+      font-size: 1.6rem;
+      margin-bottom: 0.3rem;
     }
 
     p.sub {
       color: var(--muted);
-      font-size: 0.96rem;
-      margin-bottom: 2rem;
+      font-size: 0.9rem;
+      margin-bottom: 1.1rem;
     }
 
-    .btn-area {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-      min-height: 70px;
+    .hud {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
     }
 
-    button {
-      font-family: inherit;
-      border: none;
-      border-radius: 14px;
-      padding: 0.9rem 1.5rem;
-      font-weight: 800;
-      font-size: 1rem;
-      cursor: pointer;
-      transition: transform 0.18s ease, background 0.2s ease, font-size 0.2s ease, padding 0.2s ease;
-    }
-
-    .btn-yes {
-      background: var(--pink);
-      color: #fff;
-      box-shadow: 0 10px 25px rgba(255, 77, 141, 0.38);
-      z-index: 20;
-    }
-
-    .btn-yes:hover {
-      background: var(--pink-hover);
-    }
-
-    .btn-no {
-      background: #2e1d29;
-      color: var(--muted);
+    .stat {
+      background: #15101b;
       border: 1px solid var(--border);
-      z-index: 15;
+      border-radius: 14px;
+      padding: 0.65rem;
     }
 
-    .hint {
-      margin-top: 1.4rem;
-      font-size: 0.8rem;
+    .stat span {
+      display: block;
+      font-size: 0.75rem;
       color: var(--muted);
-      min-height: 1.2rem;
     }
 
-    /* Success State */
-    .success-box {
+    .stat strong {
+      font-size: 1.25rem;
+      color: var(--gold);
+    }
+
+    .arena {
+      position: relative;
+      width: 100%;
+      height: 300px;
+      background: #140f1a;
+      border: 2px dashed var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 1.1rem;
+      touch-action: manipulation;
+    }
+
+    .target {
+      position: absolute;
+      font-size: 2.3rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.1s ease;
       display: none;
     }
 
-    .success-box.active {
-      display: block;
-      animation: popIn 0.4s ease;
+    .target:active {
+      transform: scale(1.25);
     }
 
-    @keyframes popIn {
-      from { opacity: 0; transform: scale(0.9); }
-      to { opacity: 1; transform: scale(1); }
-    }
-
-    .replay-btn {
-      margin-top: 1.4rem;
+    .start-btn {
       width: 100%;
-      background: var(--gold);
-      color: #1f160a;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 0.9rem 1.2rem;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
     }
 
-    /* Floating hearts */
-    .heart {
-      position: fixed;
-      bottom: -30px;
-      font-size: 1.5rem;
-      pointer-events: none;
-      animation: floatUp linear forwards;
-      z-index: 5;
+    .start-btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
     }
 
-    @keyframes floatUp {
-      0% {
-        transform: translateY(0) scale(0.8) rotate(0deg);
-        opacity: 1;
-      }
-      100% {
-        transform: translateY(-110vh) scale(1.3) rotate(25deg);
-        opacity: 0;
-      }
+    .result {
+      margin-top: 0.9rem;
+      font-size: 0.92rem;
+      color: var(--gold);
+      min-height: 1.4rem;
+      font-weight: 700;
     }
   </style>
 </head>
 <body>
-  <main class="card">
-    <div id="questionView">
-      <div class="emoji-bounce" id="mainEmoji">🥺</div>
-      <div class="badge">SURVEI WAJIB DIJAWAB JUJUR</div>
-      <h1>Kamu <span>Sayang</span> Gak Sama Aku?</h1>
-      <p class="sub">Jawab yang jujur ya, sistem bisa mendeteksi kalau kamu niat klik tombol yang aneh-aneh.</p>
+  <main class="container">
+    <h1>Tangkap Lope! 🎯</h1>
+    <p class="sub">Klik lope yang muncul sebanyak-banyaknya dalam 20 detik!</p>
 
-      <div class="btn-area">
-        <button class="btn-yes" id="yesBtn" onclick="acceptLove()">Sayang Banget! 💖</button>
-        <button class="btn-no" id="noBtn" onmouseover="dodgeNo()" onclick="dodgeNo()" ontouchstart="dodgeNo(event)">Enggak 😒</button>
+    <div class="hud">
+      <div class="stat">
+        <span>SKOR</span>
+        <strong id="score">0</strong>
       </div>
-
-      <p class="hint" id="hintText">Coba aja pencet "Enggak" kalau bisa wleee</p>
+      <div class="stat">
+        <span>WAKTU</span>
+        <strong id="time">20s</strong>
+      </div>
     </div>
 
-    <div class="success-box" id="successView">
-      <div class="emoji-bounce">🥰💖</div>
-      <div class="badge">JAWABAN VALID 100%</div>
-      <h1>Nah Gitu Dong, <span>Dari Awal Kek!</span></h1>
-      <p class="sub">Makasih udah ngaku. Sekarang jangan lupa kabarin, jangan ilang-ilangan, dan mandi yang bersih ya!</p>
-      <button class="replay-btn" onclick="resetGame()">Main Lagi 🔄</button>
+    <div class="arena" id="arena">
+      <button class="target" id="target" onclick="hitTarget(event)" aria-label="Target">💖</button>
     </div>
+
+    <button class="start-btn" id="startBtn" onclick="startGame()">Mulai Main</button>
+    <div class="result" id="result"></div>
   </main>
 
   <script>
-    let dodgeCount = 0;
+    let score = 0;
+    let timeLeft = 20;
+    let timerId = null;
+    let moveId = null;
+    let playing = false;
 
-    const noTexts = [
-      "Eits meleset! 😜",
-      "Yakin mau klik ini?",
-      "Gak bisa dipencet wleee",
-      "Error: Tombol rusak",
-      "Udah klik Sayang aja!",
-      "Sia-sia ngejar ini 😂",
-      "Dilarang keras menolak!",
-      "Tombol ini udah pensiun"
-    ];
+    const arena = document.getElementById("arena");
+    const target = document.getElementById("target");
+    const scoreEl = document.getElementById("score");
+    const timeEl = document.getElementById("time");
+    const startBtn = document.getElementById("startBtn");
+    const resultEl = document.getElementById("result");
 
-    const hints = [
-      "Wkwk kok tombolnya lari sih?",
-      "Tuh kan makin gede tombol Sayangnya...",
-      "Udah nyerah aja, klik yang pink!",
-      "Percuma dikejar, hatimu tetep ke yang pink 😌"
-    ];
-
-    function dodgeNo(e) {
-      if (e) e.preventDefault();
-      dodgeCount++;
-
-      const noBtn = document.getElementById("noBtn");
-      const yesBtn = document.getElementById("yesBtn");
-      const hintText = document.getElementById("hintText");
-      const mainEmoji = document.getElementById("mainEmoji");
-
-      noBtn.style.position = "fixed";
-      const padding = 24;
-      const maxX = window.innerWidth - noBtn.offsetWidth - padding;
-      const maxY = window.innerHeight - noBtn.offsetHeight - padding;
-
-      const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
-      const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
-
-      noBtn.style.left = randomX + "px";
-      noBtn.style.top = randomY + "px";
-
-      noBtn.textContent = noTexts[dodgeCount % noTexts.length];
-
-      const scale = Math.min(1 + dodgeCount * 0.14, 2.3);
-      yesBtn.style.transform = `scale(${scale})`;
-
-      hintText.textContent = hints[Math.min(dodgeCount - 1, hints.length - 1)];
-      mainEmoji.textContent = dodgeCount > 3 ? "😏" : "🥺";
+    function moveTarget() {
+      const pad = 44;
+      const maxX = Math.max(10, arena.clientWidth - pad);
+      const maxY = Math.max(10, arena.clientHeight - pad);
+      const x = Math.floor(Math.random() * maxX);
+      const y = Math.floor(Math.random() * maxY);
+      target.style.left = x + "px";
+      target.style.top = y + "px";
     }
 
-    function acceptLove() {
-      document.getElementById("questionView").style.display = "none";
-      document.getElementById("noBtn").style.display = "none";
-      document.getElementById("successView").classList.add("active");
-
-      for (let i = 0; i < 32; i++) {
-        setTimeout(createHeart, i * 110);
-      }
+    function hitTarget(e) {
+      e.stopPropagation();
+      if (!playing) return;
+      score++;
+      scoreEl.textContent = score;
+      moveTarget();
     }
 
-    function resetGame() {
-      dodgeCount = 0;
-      const noBtn = document.getElementById("noBtn");
-      const yesBtn = document.getElementById("yesBtn");
+    function startGame() {
+      clearInterval(timerId);
+      clearInterval(moveId);
 
-      noBtn.style.display = "";
-      noBtn.style.position = "";
-      noBtn.style.left = "";
-      noBtn.style.top = "";
-      noBtn.textContent = "Enggak 😒";
+      score = 0;
+      timeLeft = 20;
+      playing = true;
 
-      yesBtn.style.transform = "scale(1)";
-      document.getElementById("hintText").textContent = 'Coba aja pencet "Enggak" kalau bisa wleee';
-      document.getElementById("mainEmoji").textContent = "🥺";
+      scoreEl.textContent = score;
+      timeEl.textContent = timeLeft + "s";
+      resultEl.textContent = "";
+      startBtn.disabled = true;
+      startBtn.textContent = " lagi jalan...";
 
-      document.getElementById("successView").classList.remove("active");
-      document.getElementById("questionView").style.display = "block";
+      target.style.display = "block";
+      moveTarget();
+
+      moveId = setInterval(moveTarget, 850);
+
+      timerId = setInterval(() => {
+        timeLeft--;
+        timeEl.textContent = timeLeft + "s";
+        if (timeLeft <= 0) {
+          endGame();
+        }
+      }, 1000);
     }
 
-    function createHeart() {
-      const heart = document.createElement("div");
-      heart.className = "heart";
-      const icons = ["💖", "💕", "🥰", "✨", "💘"];
-      heart.textContent = icons[Math.floor(Math.random() * icons.length)];
-      heart.style.left = Math.random() * 100 + "vw";
-      heart.style.animationDuration = (2.4 + Math.random() * 2) + "s";
-      document.body.appendChild(heart);
+    function endGame() {
+      clearInterval(timerId);
+      clearInterval(moveId);
+      playing = false;
+      target.style.display = "none";
+      startBtn.disabled = false;
+      startBtn.textContent = "Main Lagi";
 
-      setTimeout(() => heart.remove(), 4500);
+      let pesan = "";
+      if (score >= 22) pesan = `Gila cepet banget! Skor ${score} — reflek dewa! 🔥`;
+      else if (score >= 12) pesan = `Lumayan ngebut! Skor ${score} — boleh juga tuh! 👏`;
+      else pesan = `Skor ${score} — pelan amat, ketiduran ya? 😂`;
+
+      resultEl.textContent = pesan;
     }
   </script>
 </body>
