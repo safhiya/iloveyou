@@ -151,7 +151,7 @@
       to { opacity: 1; transform: scale(1); }
     }
 
-    .wa-btn {
+    .replay-btn {
       margin-top: 1.4rem;
       width: 100%;
       background: var(--gold);
@@ -201,12 +201,11 @@
       <div class="badge">JAWABAN VALID 100%</div>
       <h1>Nah Gitu Dong, <span>Dari Awal Kek!</span></h1>
       <p class="sub">Makasih udah ngaku. Sekarang jangan lupa kabarin, jangan ilang-ilangan, dan mandi yang bersih ya!</p>
-      <button class="wa-btn" onclick="sendProofWA()">Kirim Bukti Pengakuan ke WA</button>
+      <button class="replay-btn" onclick="resetGame()">Main Lagi 🔄</button>
     </div>
   </main>
 
   <script>
-    const WA_NUMBER = "6281372536999";
     let dodgeCount = 0;
 
     const noTexts = [
@@ -236,7 +235,6 @@
       const hintText = document.getElementById("hintText");
       const mainEmoji = document.getElementById("mainEmoji");
 
-      // Move No button randomly within viewport
       noBtn.style.position = "fixed";
       const padding = 24;
       const maxX = window.innerWidth - noBtn.offsetWidth - padding;
@@ -248,14 +246,11 @@
       noBtn.style.left = randomX + "px";
       noBtn.style.top = randomY + "px";
 
-      // Update No button text
       noBtn.textContent = noTexts[dodgeCount % noTexts.length];
 
-      // Grow Yes button
       const scale = Math.min(1 + dodgeCount * 0.14, 2.3);
       yesBtn.style.transform = `scale(${scale})`;
 
-      // Update hint & emoji
       hintText.textContent = hints[Math.min(dodgeCount - 1, hints.length - 1)];
       mainEmoji.textContent = dodgeCount > 3 ? "😏" : "🥺";
     }
@@ -265,10 +260,28 @@
       document.getElementById("noBtn").style.display = "none";
       document.getElementById("successView").classList.add("active");
 
-      // Spawn celebration hearts
       for (let i = 0; i < 32; i++) {
         setTimeout(createHeart, i * 110);
       }
+    }
+
+    function resetGame() {
+      dodgeCount = 0;
+      const noBtn = document.getElementById("noBtn");
+      const yesBtn = document.getElementById("yesBtn");
+
+      noBtn.style.display = "";
+      noBtn.style.position = "";
+      noBtn.style.left = "";
+      noBtn.style.top = "";
+      noBtn.textContent = "Enggak 😒";
+
+      yesBtn.style.transform = "scale(1)";
+      document.getElementById("hintText").textContent = 'Coba aja pencet "Enggak" kalau bisa wleee';
+      document.getElementById("mainEmoji").textContent = "🥺";
+
+      document.getElementById("successView").classList.remove("active");
+      document.getElementById("questionView").style.display = "block";
     }
 
     function createHeart() {
@@ -281,11 +294,6 @@
       document.body.appendChild(heart);
 
       setTimeout(() => heart.remove(), 4500);
-    }
-
-    function sendProofWA() {
-      const msg = "Aku ngaku, aku sayang banget sama kamu! 💖 (Setelah gagal ngeklik tombol Enggak " + dodgeCount + " kali WKWK)";
-      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
     }
   </script>
 </body>
