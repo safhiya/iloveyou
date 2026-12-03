@@ -3,20 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Game Tangkap Lope</title>
+  <title>Matcha Lab — Varian & Menu Matcha</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #130f18;
-      --card: #1e1726;
-      --border: #352842;
-      --text: #faf5ff;
-      --muted: #b8a8c9;
-      --accent: #ff5c8a;
-      --accent-hover: #ff759c;
-      --gold: #ffd166;
+      --bg: #0f1410;
+      --surface: #172018;
+      --surface-2: #1f2b20;
+      --border: #2b3b2c;
+      --text: #f3f7f2;
+      --muted: #a6b8a7;
+      --matcha: #8bc34a;
+      --matcha-bright: #a5d663;
+      --cream: #f4e8c1;
     }
 
     * {
@@ -27,216 +28,105 @@
 
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: radial-gradient(circle at top, #281c36, var(--bg) 75%);
+      background: radial-gradient(circle at top right, #1d2e1f, var(--bg) 65%);
       color: var(--text);
+      line-height: 1.6;
       min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.2rem;
     }
 
-    .container {
-      width: 100%;
-      max-width: 480px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 1.5rem;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-      text-align: center;
+    header {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(139, 195, 74, 0.14);
+      color: var(--matcha-bright);
+      border: 1px solid rgba(139, 195, 74, 0.35);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
     }
 
     h1 {
-      font-size: 1.6rem;
-      margin-bottom: 0.3rem;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      line-height: 1.15;
     }
 
-    p.sub {
+    h1 span {
+      color: var(--matcha-bright);
+    }
+
+    .subtitle {
       color: var(--muted);
-      font-size: 0.9rem;
-      margin-bottom: 1.1rem;
+      font-size: 0.96rem;
+      margin-top: 0.4rem;
+      max-width: 560px;
     }
 
-    .hud {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
-    }
-
-    .stat {
-      background: #15101b;
+    .search-box input {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 0.65rem;
-    }
-
-    .stat span {
-      display: block;
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-
-    .stat strong {
-      font-size: 1.25rem;
-      color: var(--gold);
-    }
-
-    .arena {
-      position: relative;
-      width: 100%;
-      height: 300px;
-      background: #140f1a;
-      border: 2px dashed var(--border);
-      border-radius: 18px;
-      overflow: hidden;
-      margin-bottom: 1.1rem;
-      touch-action: manipulation;
-    }
-
-    .target {
-      position: absolute;
-      font-size: 2.3rem;
-      background: none;
-      border: none;
-      cursor: pointer;
-      user-select: none;
-      transition: transform 0.1s ease;
-      display: none;
-    }
-
-    .target:active {
-      transform: scale(1.25);
-    }
-
-    .start-btn {
-      width: 100%;
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 14px;
-      padding: 0.9rem 1.2rem;
+      color: var(--text);
+      padding: 0.75rem 1rem;
+      border-radius: 12px;
       font-family: inherit;
-      font-size: 1rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: background 0.2s, transform 0.15s;
+      font-size: 0.9rem;
+      min-width: 240px;
+      outline: none;
     }
 
-    .start-btn:hover {
-      background: var(--accent-hover);
-      transform: translateY(-1px);
+    .search-box input:focus {
+      border-color: var(--matcha-bright);
     }
 
-    .result {
-      margin-top: 0.9rem;
-      font-size: 0.92rem;
-      color: var(--gold);
-      min-height: 1.4rem;
+    .controls {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem 1.5rem;
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.85rem;
       font-weight: 700;
-    }
-  </style>
-</head>
-<body>
-  <main class="container">
-    <h1>Tangkap Lope! 🎯</h1>
-    <p class="sub">Klik lope yang muncul sebanyak-banyaknya dalam 20 detik!</p>
-
-    <div class="hud">
-      <div class="stat">
-        <span>SKOR</span>
-        <strong id="score">0</strong>
-      </div>
-      <div class="stat">
-        <span>WAKTU</span>
-        <strong id="time">20s</strong>
-      </div>
-    </div>
-
-    <div class="arena" id="arena">
-      <button class="target" id="target" onclick="hitTarget(event)" aria-label="Target">💖</button>
-    </div>
-
-    <button class="start-btn" id="startBtn" onclick="startGame()">Mulai Main</button>
-    <div class="result" id="result"></div>
-  </main>
-
-  <script>
-    let score = 0;
-    let timeLeft = 20;
-    let timerId = null;
-    let moveId = null;
-    let playing = false;
-
-    const arena = document.getElementById("arena");
-    const target = document.getElementById("target");
-    const scoreEl = document.getElementById("score");
-    const timeEl = document.getElementById("time");
-    const startBtn = document.getElementById("startBtn");
-    const resultEl = document.getElementById("result");
-
-    function moveTarget() {
-      const pad = 44;
-      const maxX = Math.max(10, arena.clientWidth - pad);
-      const maxY = Math.max(10, arena.clientHeight - pad);
-      const x = Math.floor(Math.random() * maxX);
-      const y = Math.floor(Math.random() * maxY);
-      target.style.left = x + "px";
-      target.style.top = y + "px";
+      cursor: pointer;
+      transition: all 0.2s;
     }
 
-    function hitTarget(e) {
-      e.stopPropagation();
-      if (!playing) return;
-      score++;
-      scoreEl.textContent = score;
-      moveTarget();
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: #466148;
     }
 
-    function startGame() {
-      clearInterval(timerId);
-      clearInterval(moveId);
-
-      score = 0;
-      timeLeft = 20;
-      playing = true;
-
-      scoreEl.textContent = score;
-      timeEl.textContent = timeLeft + "s";
-      resultEl.textContent = "";
-      startBtn.disabled = true;
-      startBtn.textContent = " lagi jalan...";
-
-      target.style.display = "block";
-      moveTarget();
-
-      moveId = setInterval(moveTarget, 850);
-
-      timerId = setInterval(() => {
-        timeLeft--;
-        timeEl.textContent = timeLeft + "s";
-        if (timeLeft <= 0) {
-          endGame();
-        }
-      }, 1000);
+    .filter-btn.active {
+      background: var(--matcha-bright);
+      color: #101811;
+      border-color: var(--matcha-bright);
     }
 
-    function endGame() {
-      clearInterval(timerId);
-      clearInterval(moveId);
-      playing = false;
-      target.style.display = "none";
-      startBtn.disabled = false;
-      startBtn.textContent = "Main Lagi";
-
-      let pesan = "";
-      if (score >= 22) pesan = `Gila cepet banget! Skor ${score} — reflek dewa! 🔥`;
-      else if (score >= 12) pesan = `Lumayan ngebut! Skor ${score} — boleh juga tuh! 👏`;
-      else pesan = `Skor ${score} — pelan amat, ketiduran ya? 😂`;
-
-      resultEl.textContent = pesan;
-    }
-  </script>
-</body>
-</html>
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.5rem 1.5rem 4rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap:
